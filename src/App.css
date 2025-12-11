@@ -1,0 +1,172 @@
+/* BACKGROUND */
+.sao-bg {
+  width: 100%;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0a1a33, #050a16 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+/* MAIN PANEL */
+.sao-panel {
+  width: 1000px;
+  background: rgba(10, 20, 40, 0.6);
+  padding: 35px;
+  border-radius: 18px;
+  border: 2px solid rgba(90, 150, 255, 0.6);
+  backdrop-filter: blur(10px);
+
+  animation: neonPulse 3s infinite alternate;
+  box-shadow:
+    0 0 16px #4da3ff,
+    inset 0 0 14px #1c3f83;
+}
+
+@keyframes neonPulse {
+  0% {
+    box-shadow:
+      0 0 10px #4da3ff,
+      inset 0 0 8px #1b3a80;
+  }
+  100% {
+    box-shadow:
+      0 0 20px #73b9ff,
+      inset 0 0 16px #244f9c;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kirito-logo {
+  width: 70px;
+  margin-right: 12px;
+  filter: drop-shadow(0 0 12px #4da3ff);
+}
+
+.title {
+  font-size: 42px;
+  color: #2c3136;
+  text-shadow: 0 0 10px #70b9ff;
+}
+
+/* INPUT */
+.input-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.anime-input {
+  width: 350px;
+  padding: 18px 20px;
+  font-size: 1.4rem;
+  color: #9ccbff;
+
+  background: rgba(14, 28, 55, 0.8);
+  border: 2px solid rgba(90, 150, 255, 0.7);
+  border-radius: 14px;
+
+  box-shadow: inset 0 0 10px #1a4f9c;
+  outline: none;
+  text-shadow: 0 0 7px #4a9eff;
+
+  transition: 0.3s;
+}
+
+.anime-input:focus {
+  transform: scale(1.03);
+  border-color: #73b9ff;
+  box-shadow:
+    inset 0 0 14px #2f6ee8,
+    0 0 18px #5ab0ff;
+}
+
+.anime-input.small {
+  width: 220px;
+  padding: 14px;
+}
+
+/* BUTTONS */
+.btn-sao,
+.btn-blue,
+.btn-red {
+  padding: 12px 22px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Bebas Neue";
+  letter-spacing: 1px;
+
+  transition: 0.25s;
+  color: #eaf4ff;
+}
+
+.btn-sao {
+  background: #2f6ee8;
+  box-shadow: 0 0 12px #2f6ee8;
+}
+
+.btn-sao:hover {
+  background: #5ab0ff;
+  transform: scale(1.05);
+}
+
+/* BLUE BUTTON */
+.btn-blue {
+  background: #2460d1;
+  box-shadow: 0 0 10px #1f4bb3;
+}
+.btn-blue:hover {
+  background: #5ab0ff;
+  transform: scale(1.05);
+}
+
+/* RED BUTTON */
+.btn-red {
+  background: #b51a3f;
+  box-shadow: 0 0 10px #b51a3f;
+}
+.btn-red:hover {
+  background: #ff2f6d;
+  transform: scale(1.05);
+}
+
+/* LIST */
+.list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sao-list {
+  background: rgba(14, 28, 55, 0.6);
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 150, 255, 0.4);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: inset 0 0 10px #1c3f83;
+}
+
+.item-text {
+  color: #cfe5ff;
+  font-size: 1.4rem;
+  text-shadow: 0 0 6px #4da3ff;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
