@@ -6,7 +6,8 @@ const [items, setItems] = useState(() => {
 try {
 const raw = localStorage.getItem("crud_contacts_v1");
 return raw ? JSON.parse(raw) : [];
-} catch {
+} catch (err) {
+console.error("Failed to read contacts from localStorage:", err);
 return [];
 }
 });
@@ -19,7 +20,14 @@ const [error, setError] = useState("");
 
 
 useEffect(() => {
+try {
 localStorage.setItem("crud_contacts_v1", JSON.stringify(items));
+} catch (err) {
+console.error("Failed to persist contacts to localStorage:", err);
+// Only runs in the rare persistence-failure path, so no cascading-render concern.
+// eslint-disable-next-line react-hooks/set-state-in-effect
+setError("Gagal menyimpan data. Penyimpanan mungkin penuh atau tidak tersedia.");
+}
 }, [items]);
 
 

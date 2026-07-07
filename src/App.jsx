@@ -2,20 +2,27 @@ import { useState, useEffect } from "react";
 import Particles from "./Particles";
 
 export default function App() {
-  const [items, setItems] = useState([]);
+  // === Load items dari LocalStorage saat pertama kali render
+  const [items, setItems] = useState(() => {
+    try {
+      const savedItems = JSON.parse(localStorage.getItem("sao-items"));
+      return Array.isArray(savedItems) ? savedItems : [];
+    } catch (err) {
+      console.error("Failed to load items from localStorage:", err);
+      return [];
+    }
+  });
   const [newItem, setNewItem] = useState("");
   const [editIndex, setEditIndex] = useState(null);
   const [editValue, setEditValue] = useState("");
 
-  // === Load items dari LocalStorage saat pertama kali render
-  useEffect(() => {
-    const savedItems = JSON.parse(localStorage.getItem("sao-items"));
-    if (savedItems) setItems(savedItems);
-  }, []);
-
   // === Simpan items ke LocalStorage setiap kali items berubah
   useEffect(() => {
-    localStorage.setItem("sao-items", JSON.stringify(items));
+    try {
+      localStorage.setItem("sao-items", JSON.stringify(items));
+    } catch (err) {
+      console.error("Failed to save items to localStorage:", err);
+    }
   }, [items]);
 
   const addItem = () => {
