@@ -1,26 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import useLocalStorage from "./useLocalStorage";
+import { emptyContact, matchesQuery } from "../utils/contact";
 
 
 export default function useContacts() {
-const [items, setItems] = useState(() => {
-try {
-const raw = localStorage.getItem("crud_contacts_v1");
-return raw ? JSON.parse(raw) : [];
-} catch {
-return [];
-}
-});
+const [items, setItems] = useLocalStorage("crud_contacts_v1", []);
 
 
-const [form, setForm] = useState({ id: null, name: "", email: "" });
+const [form, setForm] = useState(emptyContact());
 const [query, setQuery] = useState("");
 const [isEditing, setIsEditing] = useState(false);
 const [error, setError] = useState("");
-
-
-useEffect(() => {
-localStorage.setItem("crud_contacts_v1", JSON.stringify(items));
-}, [items]);
 
 
 function save(e) {
@@ -43,7 +33,7 @@ setItems((prev) => [newItem, ...prev]);
 }
 
 
-setForm({ id: null, name: "", email: "" });
+setForm(emptyContact());
 }
 
 
@@ -59,16 +49,13 @@ setItems((prev) => prev.filter((p) => p.id !== id));
 
 
 if (form.id === id) {
-setForm({ id: null, name: "", email: "" });
+setForm(emptyContact());
 setIsEditing(false);
 }
 }
 
 
-const filtered = items.filter((it) => {
-const q = query.toLowerCase();
-return it.name.toLowerCase().includes(q) || it.email.toLowerCase().includes(q);
-});
+const filtered = items.filter((it) => matchesQuery(it, query));
 
 
 return {
