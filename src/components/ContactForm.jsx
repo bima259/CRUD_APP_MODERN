@@ -1,3 +1,6 @@
+import { emptyContact } from "../utils/contact";
+
+
 export default function ContactForm({ form, error, isEditing, setForm, setIsEditing, save }) {
 return (
 <div className="rounded-2xl bg-white p-4 shadow-sm">
@@ -35,7 +38,7 @@ className="w-full rounded-md border px-3 py-2 text-sm"
 <button
 type="button"
 onClick={() => {
-setForm({ id: null, name: "", email: "" });
+setForm(emptyContact());
 setIsEditing(false);
 }}
 className="rounded-xl border px-4 py-2 text-sm"

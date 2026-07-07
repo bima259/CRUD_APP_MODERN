@@ -1,22 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Particles from "./Particles";
+import useLocalStorage from "./hooks/useLocalStorage";
 
 export default function App() {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useLocalStorage("sao-items", []);
   const [newItem, setNewItem] = useState("");
   const [editIndex, setEditIndex] = useState(null);
   const [editValue, setEditValue] = useState("");
-
-  // === Load items dari LocalStorage saat pertama kali render
-  useEffect(() => {
-    const savedItems = JSON.parse(localStorage.getItem("sao-items"));
-    if (savedItems) setItems(savedItems);
-  }, []);
-
-  // === Simpan items ke LocalStorage setiap kali items berubah
-  useEffect(() => {
-    localStorage.setItem("sao-items", JSON.stringify(items));
-  }, [items]);
 
   const addItem = () => {
     if (!newItem.trim()) return;
