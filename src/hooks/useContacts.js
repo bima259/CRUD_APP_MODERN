@@ -33,6 +33,17 @@ setError("Nama dan email harus diisi.");
 return;
 }
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailPattern.test(form.email.trim())) {
+setError("Format email tidak valid.");
+return;
+}
+
+if (form.name.trim().length > 100 || form.email.trim().length > 254) {
+setError("Input terlalu panjang.");
+return;
+}
+
 
 if (isEditing) {
 setItems((prev) => prev.map((p) => (p.id === form.id ? { ...form } : p)));
