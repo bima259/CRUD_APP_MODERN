@@ -2,16 +2,18 @@ import { useState, useEffect } from "react";
 import Particles from "./Particles";
 
 export default function App() {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(() => {
+    try {
+      const savedItems = JSON.parse(localStorage.getItem("sao-items"));
+      return Array.isArray(savedItems) ? savedItems : [];
+    } catch {
+      localStorage.removeItem("sao-items");
+      return [];
+    }
+  });
   const [newItem, setNewItem] = useState("");
   const [editIndex, setEditIndex] = useState(null);
   const [editValue, setEditValue] = useState("");
-
-  // === Load items dari LocalStorage saat pertama kali render
-  useEffect(() => {
-    const savedItems = JSON.parse(localStorage.getItem("sao-items"));
-    if (savedItems) setItems(savedItems);
-  }, []);
 
   // === Simpan items ke LocalStorage setiap kali items berubah
   useEffect(() => {
@@ -19,8 +21,9 @@ export default function App() {
   }, [items]);
 
   const addItem = () => {
-    if (!newItem.trim()) return;
-    setItems([...items, newItem]);
+    const trimmed = newItem.trim();
+    if (!trimmed || trimmed.length > 200) return;
+    setItems([...items, trimmed]);
     setNewItem("");
   };
 
